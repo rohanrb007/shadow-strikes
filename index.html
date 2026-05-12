@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shadow Strike</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <!-- Main Game Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- UI Overlay Layer -->
+    <div id="ui-layer" class="ui-layer">
+      
+      <!-- Main Menu -->
+      <div id="main-menu" class="screen active">
+        <div class="glass-panel">
+          <h1 class="glitch-title" data-text="SHADOW STRIKE">SHADOW STRIKE</h1>
+          <p class="subtitle">TACTICAL ESPIONAGE OPERATION</p>
+          <div class="menu-options">
+            <button id="btn-start" class="cyber-btn">INITIALIZE MISSION</button>
+            <button id="btn-settings" class="cyber-btn secondary">SYSTEM SETTINGS</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Game HUD -->
+      <div id="hud" class="screen">
+        <div class="hud-top-left">
+          <div class="health-bar-container">
+            <div id="health-bar" class="health-bar-fill"></div>
+          </div>
+          <div class="stats-row">
+            <span class="stat-label">HP</span>
+            <span id="health-text" class="stat-value">100/100</span>
+          </div>
+        </div>
+        
+        <div class="hud-top-center">
+          <div class="mission-info">
+            <span id="level-name">SHADOW JUNGLE AMBUSH</span>
+            <span id="time-display">00:00</span>
+          </div>
+        </div>
+
+        <div class="hud-top-right">
+          <div class="combo-container">
+            <span class="combo-label">COMBO</span>
+            <span id="combo-multiplier" class="combo-value">x1</span>
+          </div>
+          <div class="score-display">
+            <span id="score">000000</span>
+          </div>
+        </div>
+
+        <div class="hud-bottom-right">
+          <div class="ammo-container">
+            <span id="ammo-count" class="ammo-value">30</span>
+            <span class="ammo-label">/ 120</span>
+          </div>
+          <div class="weapon-name">ASSAULT RIFLE</div>
+        </div>
+        
+        <!-- Stealth Indicator -->
+        <div class="hud-bottom-left">
+          <div id="stealth-indicator" class="stealth-indicator hidden">
+            <span>[ HIDDEN ]</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level Complete / Mission Success -->
+      <div id="level-complete" class="screen">
+        <div class="glass-panel">
+          <h2 class="neon-text-green">MISSION ACCOMPLISHED</h2>
+          <div class="stats-summary">
+            <p>SCORE: <span id="summary-score">0</span></p>
+            <p>MAX COMBO: <span id="summary-combo">0</span></p>
+            <p>TIME: <span id="summary-time">00:00</span></p>
+          </div>
+          <button id="btn-next-level" class="cyber-btn">PROCEED TO NEXT SECTOR</button>
+        </div>
+      </div>
+
+      <!-- Game Over -->
+      <div id="game-over" class="screen">
+        <div class="glass-panel critical">
+          <h2 class="neon-text-red">MISSION FAILED</h2>
+          <p>AGENT NEUTRALIZED.</p>
+          <button id="btn-restart" class="cyber-btn">RETRY MISSION</button>
+        </div>
+      </div>
+
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
